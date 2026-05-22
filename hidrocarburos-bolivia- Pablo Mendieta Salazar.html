@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo Mendieta Salazar — Hidrocarburos Bolivia: Análisis Comparativo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+/* ═══════════════════ TOKENS ═══════════════════ */
+:root{
+  --rojo:     #B03020;
+  --rojo-l:   #D9534F;
+  --rojo-bg:  #F9ECEA;
+  --oro:      #C8900A;
+  --oro-l:    #F5C842;
+  --oro-bg:   #FDF6E3;
+  --verde:    #1A6B3C;
+  --verde-l:  #27AE60;
+  --verde-bg: #EAF5EE;
+  --C0:#18181B; --C1:#27272A; --C2:#3F3F46; --C3:#52525B;
+  --G1:#E8E6E0; --G2:#D4D0C8; --G3:#A1A1AA;
+  --crema:#F8F5F0; --blanco:#FFFFFF;
+}
+/* ═══════════════════ BASE ═══════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.72;background:#fff;}
+/* skins */
+.D{background:var(--C0);color:#fff;}
+.L{background:var(--crema);color:var(--C0);}
+.W{background:#fff;color:var(--C0);}
+/* type */
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.1;}
+.D h2,.D h3,.D h4{color:#fff;}
+.L h2,.L h3,.L h4,.W h2,.W h3,.W h4{color:var(--C0);}
+p{margin-bottom:14px;}
+.D p{color:rgba(255,255,255,.78);}
+.L p,.W p{color:var(--C3);}
+strong{font-weight:700;}
+.D strong{color:#fff;}
+.L strong,.W strong{color:var(--C0);}
+/* label */
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;}
+.D .lbl{color:var(--oro-l);}
+.L .lbl,.W .lbl{color:var(--rojo);}
+/* sec */
+.sec{padding:68px 72px;}
+.sec h2{font-size:clamp(26px,3.8vw,44px);margin-bottom:26px;}
+.sec h3{font-size:20px;margin-bottom:13px;}
+/* highlight box */
+.hb{border-left:4px solid;padding:18px 22px;margin:20px 0;font-size:15px;border-radius:0 4px 4px 0;}
+.D .hb{background:var(--C1);border-color:var(--oro-l);color:rgba(255,255,255,.85);}
+.D .hb strong{color:var(--oro-l);display:block;margin-bottom:5px;}
+.L .hb,.W .hb{background:#fff;border-color:var(--rojo);color:var(--C3);}
+.L .hb strong,.W .hb strong{color:var(--rojo);display:block;margin-bottom:5px;}
+/* tip glosario inline */
+.tip{border-bottom:1px dashed;cursor:help;font-weight:700;position:relative;}
+.D .tip{color:var(--oro-l);border-color:var(--oro-l);}
+.L .tip,.W .tip{color:var(--rojo);border-color:var(--rojo);}
+.tip:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100%+6px);left:0;
+  background:var(--C0);color:#fff;font-size:12px;font-weight:400;line-height:1.5;
+  padding:8px 12px;min-width:220px;max-width:300px;border-radius:4px;
+  z-index:99;box-shadow:0 4px 16px rgba(0,0,0,.35);pointer-events:none;}
+/* 2-col grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+/* exec card */
+.ecard{padding:22px 24px;border-left:3px solid;}
+.D .ecard{background:var(--C1);border-color:var(--oro-l);}
+.L .ecard,.W .ecard{background:#fff;border-color:var(--rojo);}
+.ecard .etit{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.D .ecard .etit{color:var(--oro-l);}
+.L .ecard .etit,.W .ecard .etit{color:var(--rojo);}
+.ecard p{font-size:14px;margin-bottom:0;}
+/* hlist */
+.hl{list-style:none;margin-top:14px;}
+.hl li{padding:10px 0 10px 22px;position:relative;border-bottom:1px solid;font-size:14px;}
+.D .hl li{border-color:rgba(255,255,255,.08);color:rgba(255,255,255,.82);}
+.L .hl li,.W .hl li{border-color:rgba(0,0,0,.07);color:var(--C3);}
+.hl li::before{content:'▸';position:absolute;left:0;top:12px;font-size:10px;}
+.D .hl li::before{color:var(--oro-l);}
+.L .hl li::before,.W .hl li::before{color:var(--rojo);}
+/* indicadores */
+.icard{padding:26px 20px;text-align:center;}
+.D .icard{background:var(--C1);}
+.L .icard{border:1px solid var(--G1);}
+.inum{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;line-height:1;margin-bottom:5px;}
+.ilbl{font-size:12px;line-height:1.5;}
+.D .ilbl{color:rgba(255,255,255,.5);}
+.L .ilbl,.W .ilbl{color:var(--C3);}
+.ci-r .inum{color:#FF8075;}
+.ci-a .inum{color:var(--oro-l);}
+.ci-v .inum{color:#4CD98A;}
+.ci-g .inum{color:var(--G1);}
+/* chart card */
+.cc{padding:24px;}
+.D .cc{background:var(--C1);}
+.L .cc,.W .cc{background:#fff;border:1px solid var(--G1);}
+.cctag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+.D .cctag{color:var(--oro-l);}
+.L .cctag,.W .cctag{color:var(--rojo);}
+.cc h4{font-size:15px;margin-bottom:6px;}
+.D .cc h4{color:#fff;}
+.L .cc h4,.W .cc h4{color:var(--C0);}
+.cc .nota{font-size:11px;margin-bottom:12px;}
+.D .cc .nota{color:rgba(255,255,255,.45);}
+.L .cc .nota,.W .cc .nota{color:var(--G3);}
+.cw{position:relative;width:100%;}
+/* leyenda manual */
+.ley{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:11px;}
+.li2{display:flex;align-items:center;gap:5px;}
+.lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0;display:inline-block;}
+.D .ley{color:rgba(255,255,255,.55);}
+.L .ley,.W .ley{color:var(--C3);}
+/* comp bloques */
+.cp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0;}
+.cb{padding:20px 22px;border-left:4px solid;}
+.cb.v{border-color:var(--rojo-l);}
+.cb.n{border-color:var(--verde-l);}
+.D .cb.v{background:rgba(176,48,32,.15);}
+.D .cb.n{background:rgba(26,107,60,.15);}
+.L .cb.v,.W .cb.v{background:var(--rojo-bg);}
+.L .cb.n,.W .cb.n{background:var(--verde-bg);}
+.cb .ct{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:10px;}
+.D .cb.v .ct{color:#FF9E9E;}
+.D .cb.n .ct{color:#7AE9A0;}
+.L .cb.v .ct,.W .cb.v .ct{color:var(--rojo);}
+.L .cb.n .ct,.W .cb.n .ct{color:var(--verde);}
+.cb ul{padding-left:16px;font-size:14px;}
+.D .cb ul{color:rgba(255,255,255,.85);}
+.L .cb ul,.W .cb ul{color:var(--C3);}
+.cb ul li{margin-bottom:7px;line-height:1.55;}
+/* tabla */
+.tw{overflow-x:auto;margin-top:26px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:13px 14px;text-align:left;}
+.D th{background:var(--C2);color:var(--oro-l);border-bottom:2px solid var(--oro-l);}
+.L th,.W th{background:var(--G1);color:var(--C0);border-bottom:2px solid var(--C0);}
+.th-v{background:var(--rojo)!important;color:#fff!important;border-bottom-color:#fff!important;}
+.th-n{background:var(--verde)!important;color:#fff!important;border-bottom-color:#fff!important;}
+td{padding:12px 14px;border-bottom:1px solid;vertical-align:top;line-height:1.55;font-size:13px;}
+.D td{border-color:rgba(255,255,255,.07);color:rgba(255,255,255,.82);}
+.L td,.W td{border-color:rgba(0,0,0,.08);color:var(--C3);}
+.D tr:hover td{background:rgba(255,255,255,.04);}
+.L tr:hover td,.W tr:hover td{background:rgba(0,0,0,.025);}
+.tej{font-weight:700;font-size:12px;min-width:160px;}
+.D .tej{color:#fff;}
+.L .tej,.W .tej{color:var(--C0);}
+.b{display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-family:'IBM Plex Mono',monospace;font-weight:600;white-space:nowrap;}
+.br{background:var(--rojo);color:#fff;}
+.ba{background:var(--oro-l);color:#4A3000;}
+.bv{background:var(--verde);color:#fff;}
+.bg{background:var(--G3);color:#fff;}
+/* hallazgos H1-H5 */
+.hall{margin-top:28px;}
+.hall-item{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;margin-bottom:14px;border-left:4px solid var(--oro-l);}
+.D .hall-item{background:var(--C1);}
+.L .hall-item,.W .hall-item{background:#fff;border:1px solid var(--G1);border-left:4px solid var(--rojo);}
+.hnum{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;line-height:1;flex-shrink:0;min-width:36px;}
+.D .hnum{color:rgba(245,200,66,.2);}
+.L .hnum,.W .hnum{color:rgba(176,48,32,.15);}
+.htit{font-size:15px;font-weight:700;margin-bottom:6px;}
+.D .htit{color:var(--oro-l);}
+.L .htit,.W .htit{color:var(--rojo);}
+.hbod{font-size:13px;line-height:1.65;}
+.D .hbod{color:rgba(255,255,255,.78);}
+.L .hbod,.W .hbod{color:var(--C3);}
+/* concl */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;}
+.ccard{display:flex;gap:14px;align-items:flex-start;padding:20px 22px;}
+.D .ccard{background:var(--C1);border-bottom:2px solid var(--oro-l);}
+.L .ccard,.W .ccard{background:#fff;border:1px solid var(--G1);border-bottom:2px solid var(--rojo);}
+.cnum{font-family:'Playfair Display',serif;font-size:38px;font-weight:900;line-height:1;flex-shrink:0;min-width:34px;}
+.D .cnum{color:rgba(245,200,66,.18);}
+.L .cnum,.W .cnum{color:rgba(176,48,32,.13);}
+.ctit{font-size:14px;font-weight:700;margin-bottom:5px;}
+.D .ctit{color:#fff;}
+.L .ctit,.W .ctit{color:var(--C0);}
+.cbod{font-size:13px;line-height:1.65;}
+.D .cbod{color:rgba(255,255,255,.75);}
+.L .cbod,.W .cbod{color:var(--C3);}
+/* rec */
+.ri{display:flex;gap:16px;align-items:flex-start;padding:20px 24px;margin-bottom:12px;border-left:4px solid var(--verde);}
+.D .ri{background:var(--C1);}
+.L .ri,.W .ri{background:#fff;border:1px solid var(--G1);border-left:4px solid var(--verde);}
+.ric{font-size:22px;flex-shrink:0;margin-top:2px;}
+.rtit{font-size:15px;font-weight:700;margin-bottom:5px;}
+.D .rtit{color:#fff;}
+.L .rtit,.W .rtit{color:var(--C0);}
+.rbod{font-size:14px;line-height:1.65;}
+.D .rbod{color:rgba(255,255,255,.78);}
+.L .rbod,.W .rbod{color:var(--C3);}
+/* glosario */
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
+.gi{padding:14px 18px;border-left:3px solid;}
+.D .gi{background:var(--C1);border-color:var(--oro-l);}
+.L .gi,.W .gi{background:#fff;border-color:var(--rojo);}
+.gt{font-weight:700;font-size:14px;margin-bottom:4px;}
+.D .gt{color:var(--oro-l);}
+.L .gt,.W .gt{color:var(--rojo);}
+.gd{font-size:13px;line-height:1.55;}
+.D .gd{color:rgba(255,255,255,.72);}
+.L .gd,.W .gd{color:var(--C3);}
+/* fuentes */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:22px;}
+.fi{padding:10px 14px;font-size:12px;font-style:italic;border-left:2px solid;line-height:1.5;}
+.D .fi{background:var(--C1);border-color:rgba(245,200,66,.3);color:rgba(255,255,255,.5);}
+.L .fi,.W .fi{background:#fff;border-color:var(--rojo);color:var(--C3);}
+/* timeline */
+.tl{display:flex;gap:0;margin-top:36px;position:relative;}
+.tl::before{content:'';position:absolute;top:15px;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--rojo),var(--oro-l),var(--verde-l));}
+.tli{flex:1;padding-top:42px;position:relative;padding-right:10px;}
+.tld{position:absolute;top:7px;left:0;width:18px;height:18px;border-radius:50%;border:3px solid var(--crema);}
+.tly{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:var(--rojo);margin-bottom:4px;}
+.tlt{font-size:13px;font-weight:700;color:var(--C0);margin-bottom:3px;}
+.tld2{font-size:11px;color:var(--C3);line-height:1.5;}
+/* ypfb evolución */
+.yt{overflow-x:auto;margin-top:22px;}
+.yt table{min-width:700px;}
+.yt th{background:var(--C2)!important;color:var(--oro-l)!important;border-bottom:2px solid var(--oro-l)!important;}
+.yt td{font-size:12px;}
+.D .yt td{color:rgba(255,255,255,.8);}
+/* portada */
+#port{min-height:100vh;background:var(--C0);color:#fff;
+  display:grid;grid-template-rows:1fr auto;position:relative;overflow:hidden;}
+.pbanda{position:absolute;top:0;right:0;width:36%;height:100%;display:flex;flex-direction:column;}
+.pr{background:var(--rojo);flex:1;opacity:.85;}
+.pa{background:#F5C842;flex:1;opacity:.9;}
+.pv{background:var(--verde-l);flex:1;opacity:.82;}
+.pvelo{position:absolute;top:0;right:0;width:36%;height:100%;
+  background:linear-gradient(to right,var(--C0) 0%,transparent 40%);}
+.pbody{position:relative;z-index:2;padding:72px 72px 36px;max-width:680px;}
+.ptag{display:inline-block;background:var(--oro-l);color:#3A2000;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;padding:5px 14px;font-weight:500;margin-bottom:26px;}
+.pbody h1{font-size:clamp(36px,5.5vw,66px);font-weight:900;margin-bottom:16px;color:#fff;}
+.pbody h1 em{color:var(--oro-l);font-style:normal;}
+.pbajada{font-size:17px;color:rgba(255,255,255,.65);max-width:520px;margin-bottom:34px;font-weight:300;}
+.pmeta{display:flex;gap:28px;flex-wrap:wrap;}
+.pml{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--oro-l);font-family:'IBM Plex Mono',monospace;}
+.pmv{font-size:14px;color:#fff;font-weight:600;margin-top:3px;}
+.pstats{position:relative;z-index:2;padding:26px 72px 34px;
+  border-top:1px solid rgba(255,255,255,.12);display:flex;gap:0;}
+.psi{flex:1;padding-right:22px;border-right:1px solid rgba(255,255,255,.12);margin-right:22px;}
+.psi:last-child{border-right:none;margin-right:0;}
+.psn{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--oro-l);}
+.psd{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;line-height:1.4;}
+/* footer */
+#foot{background:var(--C1);color:#fff;padding:44px 72px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:3px solid var(--oro-l);}
+.fcta{background:var(--oro-l);color:#3A2000;padding:12px 26px;
+  font-weight:700;font-size:14px;cursor:pointer;border:none;
+  font-family:'Source Sans 3',sans-serif;}
+/* alerta */
+.alert{background:rgba(192,57,43,.15);border:1px solid var(--rojo-l);
+  padding:16px 20px;margin:20px 0;font-size:14px;color:rgba(255,255,255,.85);}
+.L .alert,.W .alert{background:var(--rojo-bg);color:var(--C0);}
+/* gobierno-take: tarjeta regional */
+.regcard{border:1px solid;padding:20px 22px;margin-bottom:14px;}
+.D .regcard{background:var(--C1);border-color:rgba(255,255,255,.12);}
+.L .regcard,.W .regcard{background:#fff;border-color:var(--G1);}
+.regh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.regtit{font-size:15px;font-weight:700;}
+.D .regtit{color:#fff;}
+.L .regtit,.W .regtit{color:var(--C0);}
+.regbdg{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:3px 10px;border-radius:2px;}
+.D .regbdg{background:var(--C2);color:var(--oro-l);}
+.L .regbdg,.W .regbdg{background:var(--rojo-bg);color:var(--rojo);}
+.regbod{font-size:13px;line-height:1.65;}
+.D .regbod{color:rgba(255,255,255,.72);}
+.L .regbod,.W .regbod{color:var(--C3);}
+/* responsive */
+@media(max-width:860px){
+  .pbody,.pstats,#foot,.sec{padding-left:28px;padding-right:28px;}
+  .g2,.g3,.g4,.cp,.cg,.gg,.fg,.tw{display:block;}
+  .g2>*,.g3>*,.g4>*,.cp>*,.cg>*,.gg>*,.fg>*{margin-bottom:12px;}
+  .tl{flex-direction:column;gap:22px;}
+  .tl::before{display:none;}
+  .tli{padding-top:0;padding-left:28px;}
+  .tld{top:0;}
+  .pstats{flex-direction:column;gap:18px;}
+  .psi{border-right:none;padding-right:0;}
+  .cg>.full{grid-column:1;}
+}
+
+/* ═══════════════════ PDF PAGE BREAKS ═══════════════════ */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  /* Each top-level section always starts on a fresh page */
+  section, footer#foot {
+    page-break-before: always;
+    page-break-inside: avoid;
+  }
+
+  /* Portada nunca se parte */
+  #port { page-break-before: auto; page-break-after: always; }
+
+  /* Sección autor: página propia */
+  .autor-sec { page-break-before: always; page-break-after: always; }
+
+  /* Dentro de cada sección: nunca cortar estos bloques */
+  .ecard, .icard, .cc, .hb, .hlist, .hall-item,
+  .ccard, .ri, .gi, .regcard, .cb, .tli,
+  .comp-par, .cp, .yt table, .fi,
+  h2, h3, h4 {
+    page-break-inside: avoid;
+  }
+
+  /* Encabezados nunca quedan solos al final de página */
+  h2, h3, h4 { page-break-after: avoid; }
+
+  /* Grids: intentar mantener juntos */
+  .g2, .g4, .cg, .indicadores-grid { page-break-inside: avoid; }
+
+  /* Charts: nunca partidos */
+  .cw, canvas { page-break-inside: avoid; }
+
+  /* Tabla maestra: si no cabe, nueva página */
+  .tw { page-break-inside: auto; }
+  .tw tr { page-break-inside: avoid; }
+
+  /* Ocultar cosas innecesarias en PDF */
+  .fcta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     PORTADA
+══════════════════════════════════════ -->
+<style>
+/* ── autor card ── */
+.autor-bar{
+  background:var(--C1);
+  border-top:1px solid rgba(255,255,255,.1);
+  padding:22px 72px;
+  display:flex;align-items:center;gap:20px;
+  position:relative;z-index:2;
+}
+.autor-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rojo) 0%,var(--oro-l) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:20px;font-weight:900;
+  color:#fff;flex-shrink:0;letter-spacing:-.5px;
+}
+.autor-info{flex:1;}
+.autor-nombre{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:16px;color:#fff;margin-bottom:2px;
+}
+.autor-titulo{
+  font-size:12px;color:rgba(255,255,255,.55);
+  font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;
+}
+.autor-badges{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;}
+.abadge{
+  font-size:10px;font-family:'IBM Plex Mono',monospace;
+  padding:2px 10px;border-radius:2px;font-weight:500;
+}
+/* pregunta gancho */
+.gancho{
+  display:inline-block;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(13px,1.4vw,16px);
+  font-weight:700;font-style:italic;
+  color:var(--oro-l);
+  background:rgba(245,200,66,.1);
+  border:1px solid rgba(245,200,66,.3);
+  padding:10px 18px;
+  margin-bottom:20px;
+  letter-spacing:.01em;
+}
+.gancho span{color:rgba(255,255,255,.55);font-style:normal;font-size:11px;margin-right:8px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.1em;}
+/* sec autor perfil */
+.autor-sec{
+  background:var(--C0);
+  padding:52px 72px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.autor-perfil{
+  display:flex;gap:32px;align-items:flex-start;
+  background:var(--C1);
+  padding:32px 36px;
+  border-left:4px solid var(--oro-l);
+}
+.autor-av-lg{
+  width:80px;height:80px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--rojo) 0%,var(--oro-l) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:#fff;
+}
+.autor-det{}
+.autor-nm{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:#fff;margin-bottom:4px;}
+.autor-tit{font-size:13px;color:var(--oro-l);font-family:'IBM Plex Mono',monospace;letter-spacing:.06em;margin-bottom:12px;}
+.autor-bio{font-size:14px;color:rgba(255,255,255,.72);line-height:1.7;margin-bottom:14px;}
+.autor-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.atag{font-size:11px;font-family:'IBM Plex Mono',monospace;padding:4px 12px;border-radius:2px;font-weight:500;}
+@media(max-width:860px){
+  .autor-bar{padding-left:28px;padding-right:28px;}
+  .autor-sec{padding:40px 28px;}
+  .autor-perfil{flex-direction:column;gap:18px;}
+}
+</style>
+
+<section id="port">
+  <div class="pbanda"><div class="pr"></div><div class="pa"></div><div class="pv"></div></div>
+  <div class="pvelo"></div>
+  <div class="pbody">
+    <span class="ptag">Investigación Jurídico-Económica · Sector Energético · Bolivia · Mayo 2026</span>
+
+    <!-- PREGUNTA GANCHO -->
+    <div class="gancho"><span>La pregunta que nadie quiere responder</span>¿Bolivia perdió su mayor riqueza?</div>
+
+    <h1>Evolución Normativa del<br>Sector <em>Hidrocarburífero</em><br>en Bolivia</h1>
+    <p class="pbajada">Un análisis comparativo del marco regulatorio y fiscal, 1996–2026: de la capitalización a la crisis de producción — y lo que todavía se puede hacer.</p>
+    <div class="pmeta">
+      <div><div class="pml">Período</div><div class="pmv">1996 — 2026</div></div>
+      <div><div class="pml">Normativas analizadas</div><div class="pmv">6 instrumentos legales</div></div>
+      <div><div class="pml">Audiencia</div><div class="pmv">Economistas · Inversores · Analistas</div></div>
+    </div>
+  </div>
+
+  <!-- AUTOR EN PORTADA -->
+  <div class="autor-bar">
+    <div class="autor-avatar">PM</div>
+    <div class="autor-info">
+      <div class="autor-nombre">Pablo Mendieta Salazar</div>
+      <div class="autor-titulo">MBA · Ingeniero Financiero · Ejecutivo C-Level · Creación de Valor</div>
+      <div class="autor-badges">
+        <span class="abadge" style="background:rgba(245,200,66,.15);color:var(--oro-l);">Análisis Estratégico</span>
+        <span class="abadge" style="background:rgba(27,174,96,.15);color:#4CD98A;">Política Energética</span>
+        <span class="abadge" style="background:rgba(52,152,219,.15);color:#7EC8F5;">Finanzas Corporativas</span>
+      </div>
+    </div>
+    <div style="text-align:right;flex-shrink:0;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase;">Investigación original</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:3px;">Mayo 2026</div>
+    </div>
+  </div>
+
+  <div class="pstats">
+    <div class="psi"><div class="psn">~65 MMmcd</div><div class="psd">Pico de producción (2014)</div></div>
+    <div class="psi"><div class="psn">&lt;40 MMmcd</div><div class="psd">Producción actual (2023–24)</div></div>
+    <div class="psi"><div class="psn">87%</div><div class="psd">Government take máximo sobre utilidad neta (campos grandes)</div></div>
+    <div class="psi"><div class="psn">USD 3B+</div><div class="psd">Subvención a combustibles por año (2023–24)</div></div>
+    <div class="psi"><div class="psn">3–5 años</div><div class="psd">Ventana para reformar antes de perder el rol exportador</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECCIÓN AUTOR (después de portada)
+══════════════════════════════════════ -->
+<section class="autor-sec">
+  <div class="lbl" style="color:var(--oro-l);">Sobre el autor</div>
+  <div class="autor-perfil">
+    <div class="autor-av-lg">PM</div>
+    <div class="autor-det">
+      <div class="autor-nm">Pablo Mendieta Salazar</div>
+      <div class="autor-tit">MBA · Ingeniero Financiero · Ejecutivo C-Level · Creación de Valor</div>
+      <p class="autor-bio">Profesional con trayectoria en finanzas corporativas, estrategia empresarial y análisis de política pública. Especializado en la creación de valor en entornos complejos y en la lectura crítica de marcos regulatorios con impacto económico. Esta investigación nace de la convicción de que entender las reglas del juego —en el sector energético y en cualquier industria— es el primer paso para tomar decisiones estratégicas inteligentes.<br><br>
+      <em style="color:rgba(255,255,255,.5);font-size:13px;">Las opiniones expresadas en este documento son de carácter analítico e independiente, basadas en fuentes públicas verificables.</em></p>
+      <div class="autor-tags">
+        <span class="atag" style="background:rgba(245,200,66,.12);color:var(--oro-l);border:1px solid rgba(245,200,66,.25);">#HidrocarburosBo</span>
+        <span class="atag" style="background:rgba(245,200,66,.12);color:var(--oro-l);border:1px solid rgba(245,200,66,.25);">#EnergíaBolivia</span>
+        <span class="atag" style="background:rgba(245,200,66,.12);color:var(--oro-l);border:1px solid rgba(245,200,66,.25);">#PoliticaEnergetica</span>
+        <span class="atag" style="background:rgba(245,200,66,.12);color:var(--oro-l);border:1px solid rgba(245,200,66,.25);">#InversionBolivia</span>
+        <span class="atag" style="background:rgba(245,200,66,.12);color:var(--oro-l);border:1px solid rgba(245,200,66,.25);">#YPFB</span>
+        <span class="atag" style="background:rgba(245,200,66,.12);color:var(--oro-l);border:1px solid rgba(245,200,66,.25);">#CreacionDeValor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     01 RESUMEN EJECUTIVO
+══════════════════════════════════════ -->
+<section class="sec D">
+  <div class="lbl">01 · Resumen Ejecutivo</div>
+  <h2>Lo que necesitás saber<br>antes de leer el resto</h2>
+
+  <p>Bolivia vivió un ciclo completo en tres décadas: abrió su sector de gas al capital privado (1996), lo renacionalizó (2005–2006), disfrutó una bonanza fiscal sin precedentes (2006–2014) y hoy enfrenta una <strong>crisis de producción sin solución clara a la vista.</strong></p>
+  <p>El modelo que funcionó para capturar renta durante el boom de precios se convirtió en una trampa: la misma presión fiscal que llenó las arcas del Estado desincentivó por completo la búsqueda de nuevas reservas de gas. El resultado: Bolivia consume hoy reservas que no repone, y sus vecinos avanzan en convertirse en los nuevos proveedores del Cono Sur.</p>
+
+  <div class="g2" style="margin-top:24px;">
+    <div class="ecard">
+      <div class="etit">El problema del marco vigente</div>
+      <p>La <span class="tip" data-tip="Ley aprobada en 2005 que cambió completamente las reglas del sector de gas y petróleo en Bolivia.">Ley 3058 (2005)</span> y la nationalización de 2006 hicieron que el Estado capture entre el 51% y el 67% del valor bruto de producción — y hasta el <strong>87% de la utilidad neta</strong> en campos grandes. Es uno de los marcos fiscales más exigentes del mundo. Funcionó en el boom; destruyó la inversión en exploración después.</p>
+    </div>
+    <div class="ecard">
+      <div class="etit">Qué propone el PL 001/2024-2025</div>
+      <p>El Proyecto de Ley 001 mantiene el IDH y las regalías, pero agrega un incentivo de <strong>USD 2 por cada metro cúbico adicional</strong> producido sobre el nivel base, más compensación para pozos exploratorios que no encuentren gas. Es un parche correcto, pero insuficiente para resolver el problema estructural del IDH aplicado sobre ingresos brutos.</p>
+    </div>
+  </div>
+
+  <div class="hb" style="margin-top:22px;">
+    <strong>El dato más preocupante</strong>
+    Bolivia importa hoy más de USD 3.000 millones al año en combustibles para satisfacer su demanda interna — subsidiados por debajo del precio de mercado. Mientras la producción cae y la subvención sube, las reservas internacionales se erosionan. Si no hay reforma efectiva en los próximos 3 a 5 años, Bolivia perderá su rol de proveedor regional de gas.
+  </div>
+
+  <h3 style="margin-top:28px;color:var(--oro-l);">Hallazgos clave del análisis</h3>
+  <ul class="hl">
+    <li>La <span class="tip" data-tip="IDH = Impuesto Directo a los Hidrocarburos. Un impuesto del 32% que se aplica sobre el valor bruto del gas producido (no sobre las ganancias). Es el mecanismo principal de distribución de la renta del gas.">carga mínima de IDH (32%) + regalías (18%)</span> equivale al 50% del valor bruto en boca de pozo — incluso antes de sumar la participación de YPFB.</li>
+    <li>La producción cayó de ~65 <span class="tip" data-tip="MMmcd = Millones de Metros Cúbicos por Día. Unidad con la que se mide el gas. Para referencia: 1 MMmcd abastece aprox. 100.000 hogares durante un año.">MMmcd</span> (2014) a menos de 40 MMmcd (2023) — un declive del ~10% anual.</li>
+    <li>La inversión en exploración es inferior a USD 500 M/año — insuficiente para reponer los campos que se agotan.</li>
+    <li>El <span class="tip" data-tip="Government Take = la porción total de ingresos que captura el Estado por cada dólar que produce el sector. Incluye impuestos, regalías y participación de YPFB.">government take</span> boliviano supera al de Argentina, Brasil y Colombia en todos los escenarios.</li>
+    <li>El PL 001/2024-2025 agrega un incentivo de USD 2/mcf a producción incremental — paso correcto pero insuficiente sin una reforma del IDH.</li>
+    <li>La subvención doméstica a combustibles supera USD 3.000 M/año, creando una espiral fiscal insostenible.</li>
+  </ul>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     02 CONTEXTO HISTÓRICO
+══════════════════════════════════════ -->
+<section class="sec L">
+  <div class="lbl">02 · Contexto Histórico</div>
+  <h2>De proveedor del Cono Sur<br>a importador de combustibles</h2>
+
+  <p>Bolivia posee la segunda reserva de gas natural certificada de América del Sur. Durante décadas fue el <strong>"corazón energético"</strong> del Cono Sur: sus exportaciones a Brasil y Argentina representaron más del 30% del PIB y más del 50% de los ingresos de exportación en el mejor momento.</p>
+  <p>Pero esa bonanza siempre estuvo ligada a un modelo que priorizó extraer sobre explorar. Cada vez que los términos de la renta no reflejaban las expectativas sociales bolivianas, hubo una convulsión política. La "Guerra del Gas" de 2003 costó la presidencia a Sánchez de Lozada e inició la era regulatoria que culminó con la Ley 3058 y la nationalización de 2006.</p>
+
+  <div class="g4" style="margin-top:28px;">
+    <div class="icard L ci-r"><div class="inum" style="color:var(--rojo);">+30%</div><div class="ilbl">del PIB en ingresos por hidrocarburos en 2013 (pico)</div></div>
+    <div class="icard L ci-r"><div class="inum" style="color:var(--rojo);">USD 6B</div><div class="ilbl">ingresos por exportación de gas en el mejor año (2014)</div></div>
+    <div class="icard L ci-a"><div class="inum" style="color:var(--oro);">&lt;40 MM</div><div class="ilbl">producción de gas en 2023–24 (vs +60 MMmcd en 2014)</div></div>
+    <div class="icard L ci-r"><div class="inum" style="color:var(--rojo);">USD 3B+</div><div class="ilbl">importación de carburantes (2023–24) — lastre fiscal</div></div>
+  </div>
+
+  <h3 style="margin-top:40px;">Línea de tiempo regulatoria</h3>
+  <div class="tl">
+    <div class="tli"><div class="tld" style="background:#777;"></div>
+      <div class="tly">1996</div><div class="tlt">Ley 1689 — Capitalización</div>
+      <div class="tld2">Apertura al capital privado. Contratos de riesgo compartido. Regalías 18% campos nuevos. YPFB capitalizada (sin control operativo). Resultado: boom exploratorio.</div></div>
+    <div class="tli"><div class="tld" style="background:#E74C3C;"></div>
+      <div class="tly">2003</div><div class="tlt">Guerra del Gas</div>
+      <div class="tld2">Protestas masivas contra exportación de gas vía Chile. Renuncia del presidente Sánchez de Lozada. Convocatoria a referéndum vinculante.</div></div>
+    <div class="tli"><div class="tld" style="background:var(--rojo);"></div>
+      <div class="tly">2005</div><div class="tlt">Ley 3058 — Nueva Ley</div>
+      <div class="tld2">El Estado recupera propiedad desde boca de pozo. Se crea el IDH (32%). YPFB como único agregador. Empresas privadas pasan a ser prestadoras de servicios.</div></div>
+    <div class="tli"><div class="tld" style="background:#C0392B;"></div>
+      <div class="tly">2006</div><div class="tlt">DS 28701 — Nacionalización</div>
+      <div class="tld2">Decreto "Héroes del Chaco". 180 días para migrar contratos. YPFB recibe 100% de la producción. State captura diferencia entre precio venta y costo reconocido.</div></div>
+    <div class="tli"><div class="tld" style="background:var(--oro);"></div>
+      <div class="tly">2009</div><div class="tlt">Constitución Política del Estado</div>
+      <div class="tld2">Arts. 348–362: propiedad estatal de RRNN a rango constitucional. Art. 362: YPFB es la única facultada para suscribir contratos.</div></div>
+    <div class="tli"><div class="tld" style="background:#E67E22;"></div>
+      <div class="tly">2013</div><div class="tlt">Ley 466 — Empresa Pública</div>
+      <div class="tld2">Marco corporativo para YPFB. Directorio propio, régimen patrimonial especial. Pero bajo tuición del Ministerio de Hidrocarburos.</div></div>
+    <div class="tli"><div class="tld" style="background:var(--verde-l);"></div>
+      <div class="tly">2024-2026</div><div class="tlt">PL 001 y debate de nueva ley</div>
+      <div class="tld2">Incentivo USD 2/mcf a producción incremental. Compensación por pozos secos. Debate sobre reforma estructural. Ventana de 3–5 años.</div></div>
+  </div>
+
+  <div class="hb" style="margin-top:36px;">
+    <strong>El ciclo que no se corta</strong>
+    La historia normativa boliviana del gas tiene un patrón claro: apertura → captura de renta → declive de inversión → crisis → intento de reforma. Estamos en la fase de crisis. La diferencia esta vez es que los vecinos (Argentina, Brasil) avanzan en sus propios proyectos de exportación, lo que achicará el mercado disponible para Bolivia si no actúa rápido.
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     03 DATOS E INDICADORES + GRÁFICOS SET 1
+══════════════════════════════════════ -->
+<section class="sec D">
+  <div class="lbl">03 · La Crisis en Números</div>
+  <h2>Datos reales del sector,<br>sin adornos</h2>
+
+  <div class="g4">
+    <div class="icard ci-r"><div class="inum">–38%</div><div class="ilbl">Caída producción<br>2014 → 2023–24</div></div>
+    <div class="icard ci-r"><div class="inum">87%</div><div class="ilbl">Government take máximo sobre utilidad neta en campos grandes</div></div>
+    <div class="icard ci-a"><div class="inum">&lt;4 TCF</div><div class="ilbl">Reservas certificadas estimadas 2023–24 (vs ~9 TCF en 2004-05)</div></div>
+    <div class="icard ci-v"><div class="inum">USD 2/mcf</div><div class="ilbl">Incentivo propuesto PL 001 a producción incremental</div></div>
+  </div>
+
+  <div class="g2" style="margin-top:28px;">
+    <div class="cc">
+      <div class="cctag">Producción histórica</div>
+      <h4>¿Cuánto gas produce Bolivia? (2000–2024)</h4>
+      <div class="nota">Medido en MMmcd (millones de metros cúbicos por día). El pico fue en 2014; desde entonces la caída es continua al ~10% anual.</div>
+      <div class="ley"><span class="li2"><span class="lsq" style="background:#F5C842;"></span>Producción total (MMmcd)</span></div>
+      <div class="cw" style="height:210px;"><canvas id="cProd" role="img" aria-label="Producción gas Bolivia 2000-2024: sube de 24 MMmcd en 2000 a 65 MMmcd en 2014, luego cae a menos de 40 MMmcd en 2024"></canvas></div>
+    </div>
+    <div class="cc">
+      <div class="cctag">Ingresos por exportación</div>
+      <h4>¿Cuánto dinero generó el gas? (USD millones)</h4>
+      <div class="nota">Ingresos por venta de gas a Brasil y Argentina. El pico de 2014 (~USD 6B) nunca se repitió. En 2023–24 los ingresos cayeron drásticamente.</div>
+      <div class="ley"><span class="li2"><span class="lsq" style="background:#4CD98A;"></span>Años de auge</span><span class="li2"><span class="lsq" style="background:#FF6B6B;"></span>Años de caída</span></div>
+      <div class="cw" style="height:210px;"><canvas id="cExp" role="img" aria-label="Ingresos exportación gas Bolivia: sube a 6000M en 2014, cae desde 2015"></canvas></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:22px;">
+    <div class="cc">
+      <div class="cctag">Reservas probadas</div>
+      <h4>¿Cuánto gas queda en el subsuelo? (TCF)</h4>
+      <div class="nota">TCF = Trillones de Pies Cúbicos. La caída de ~9 TCF (2004-05) a menos de 4 TCF (2023-24) refleja décadas sin exploración activa que reponga lo consumido.</div>
+      <div class="ley"><span class="li2"><span class="lsq" style="background:#FF8075;"></span>Reservas probadas (TCF)</span></div>
+      <div class="cw" style="height:210px;"><canvas id="cRes" role="img" aria-label="Reservas probadas gas Bolivia: cae de 9 TCF en 2004 a menos de 4 TCF en 2024"></canvas></div>
+    </div>
+    <div class="cc">
+      <div class="cctag">Gobierno vs inversión</div>
+      <h4>Ingresos estatales vs inversión exploratoria (índice)</h4>
+      <div class="nota">A medida que el Estado capturaba más renta, la inversión en exploración se hundía. El resultado: más ingresos en el corto plazo, menos gas en el futuro.</div>
+      <div class="ley">
+        <span class="li2"><span class="lsq" style="background:#F5C842;"></span>Ingresos estatales (índice)</span>
+        <span class="li2"><span class="lsq" style="background:#E05A4E;"></span>Inversión exploratoria (índice)</span>
+      </div>
+      <div class="cw" style="height:210px;"><canvas id="cGovInv" role="img" aria-label="Relación inversa entre ingresos estatales e inversión exploratoria en Bolivia"></canvas></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     04 ANÁLISIS EJE 1 — RÉGIMEN FISCAL
+══════════════════════════════════════ -->
+<section class="sec L">
+  <div class="lbl">04 · Eje 1 — Régimen Fiscal y Regalías</div>
+  <h2>¿Cuánto paga quien extrae<br>gas en Bolivia?</h2>
+
+  <div class="hb">
+    <strong>El concepto clave: IDH "top-line"</strong>
+    En la mayoría de los países, los impuestos al gas se aplican sobre las <em>ganancias</em> (lo que queda después de pagar costos). En Bolivia, el IDH se aplica sobre el <em>valor bruto de producción</em> — es decir, antes de descontar los costos. Eso significa que aunque un campo sea muy costoso de operar y casi no genere ganancias, igual paga el 32% de impuesto. Eso hace que muchos proyectos sean económicamente inviables desde el principio.
+  </div>
+
+  <div class="cp">
+    <div class="cb v">
+      <div class="ct">⚠ Marco vigente — Ley 3058 + DS 28701</div>
+      <ul>
+        <li><strong>Regalías departamentales:</strong> 11% al departamento productor + 1% nacional + 6% al Tesoro = 18% total.</li>
+        <li><strong>IDH:</strong> 32% sobre el valor bruto en boca de pozo. Se aplica sobre todos los campos, sin excepción.</li>
+        <li><strong>Participación YPFB:</strong> Captura la diferencia entre el precio de venta y el costo reconocido a la operadora.</li>
+        <li><strong>Carga total mínima:</strong> 50–51% sobre valor bruto; hasta 67% en campos grandes.</li>
+        <li><strong>Government take sobre utilidad neta:</strong> Hasta el 87% en megacampos — entre los más altos del mundo.</li>
+        <li><strong>Sin diferenciación:</strong> Misma tasa para campos fáciles y difíciles, maduros y nuevos.</li>
+      </ul>
+    </div>
+    <div class="cb n">
+      <div class="ct">✅ PL 001/2024-2025 — Propuesta</div>
+      <ul>
+        <li><strong>Regalías:</strong> Sin cambio (18% igual que antes).</li>
+        <li><strong>IDH:</strong> Sin cambio (32% igual que antes).</li>
+        <li><strong>Incentivo FPIEEH:</strong> +USD 2 por cada metro cúbico producido <em>por encima</em> del nivel base del contrato. Es un premio a quien incremente producción.</li>
+        <li><strong>Compensación pozos secos:</strong> Si una empresa gasta en explorar y no encuentra gas, recibe una compensación parcial.</li>
+        <li><strong>Carga total con incentivo:</strong> ~50% (no sube, pero tampoco baja estructuralmente).</li>
+        <li><strong>Evaluación técnica:</strong> Es una mejora marginal, no una reforma estructural del IDH.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Gráfico carga fiscal por ley -->
+  <div class="cc W" style="margin-top:24px;background:#fff;border:1px solid var(--G1);">
+    <div class="cctag">Comparación fiscal</div>
+    <h4>Participación estatal sobre valor de producción por normativa (%)</h4>
+    <div class="nota">Suma de regalías, IDH, participación YPFB y otros. Fuente: Ley 3058 Arts. 52–57, Medinaceli (2006), Fundación Jubileo (2024).</div>
+    <div class="ley">
+      <span class="li2"><span class="lsq" style="background:#888;"></span>Ley 1689 (1996)</span>
+      <span class="li2"><span class="lsq" style="background:#E05A4E;"></span>Ley 3058 (2005)</span>
+      <span class="li2"><span class="lsq" style="background:#B03020;"></span>Post DS 28701</span>
+      <span class="li2"><span class="lsq" style="background:#27AE60;"></span>PL 001 (con incentivo)</span>
+    </div>
+    <div class="cw" style="height:230px;"><canvas id="cFisc" role="img" aria-label="Participación estatal: Ley 1689=18%, Ley 3058=50%, Post-Nac hasta 67%, PL001=50%"></canvas></div>
+  </div>
+
+  <div class="hb" style="margin-top:16px;">
+    <strong>¿Por qué importa para los inversores?</strong>
+    Con un government take del 87% sobre la utilidad neta en campos grandes, ningún inversor racional pone capital en Bolivia cuando puede ir a Vaca Muerta (Argentina) con 30 años de estabilidad fiscal garantizada, o a Colombia donde la carga es variable del 30 al 50% según el campo. El problema no es solo el número: es la rigidez y la ausencia de diferenciación por riesgo.
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     05 EJE 2 — PROPIEDAD Y CONTROL
+══════════════════════════════════════ -->
+<section class="sec D">
+  <div class="lbl">05 · Eje 2 — Control y Propiedad</div>
+  <h2>¿De quién es el gas<br>boliviano?</h2>
+
+  <div class="hb">
+    <strong>La respuesta corta — y sus consecuencias</strong>
+    El Art. 349 de la Constitución (2009) dice: "Los recursos naturales son de propiedad y dominio directo, indivisible e imprescriptible del pueblo boliviano." Esto no cambia con ninguna ley ordinaria. El Art. 362 agrega que YPFB es la única facultada para suscribir contratos con empresas privadas.
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;">
+    <div>
+      <h3 style="font-size:16px;margin-bottom:14px;color:var(--oro-l);">Cadena de valor ANTES (1996–2005)</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="background:var(--C2);padding:12px 16px;font-size:13px;color:rgba(255,255,255,.85);border-left:3px solid #888;">🔍 <strong style="color:#fff;">Exploración</strong> → Empresa extranjera (riesgo propio, dominio sobre producción)</div>
+        <div style="text-align:center;color:rgba(255,255,255,.3);font-size:18px;">↓</div>
+        <div style="background:var(--C2);padding:12px 16px;font-size:13px;color:rgba(255,255,255,.85);border-left:3px solid #888;">⚙️ <strong style="color:#fff;">Producción</strong> → Empresa extranjera (titular del gas extraído)</div>
+        <div style="text-align:center;color:rgba(255,255,255,.3);font-size:18px;">↓</div>
+        <div style="background:var(--C2);padding:12px 16px;font-size:13px;color:rgba(255,255,255,.85);border-left:3px solid #888;">🚂 <strong style="color:#fff;">Transporte</strong> → YPFB capitalizada / concesiones</div>
+        <div style="text-align:center;color:rgba(255,255,255,.3);font-size:18px;">↓</div>
+        <div style="background:var(--C2);padding:12px 16px;font-size:13px;color:rgba(255,255,255,.85);border-left:3px solid #888;">💰 <strong style="color:#fff;">Venta</strong> → YPFB + mercado libre</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:16px;margin-bottom:14px;color:var(--oro-l);">Cadena de valor DESPUÉS (2006–hoy)</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="background:rgba(176,48,32,.2);padding:12px 16px;font-size:13px;color:rgba(255,255,255,.85);border-left:3px solid var(--rojo-l);">🔍 <strong style="color:#fff;">Exploración</strong> → Empresa operadora (riesgo propio; hoy casi nula)</div>
+        <div style="text-align:center;color:rgba(255,255,255,.3);font-size:18px;">↓</div>
+        <div style="background:rgba(26,107,60,.2);padding:12px 16px;font-size:13px;color:rgba(255,255,255,.85);border-left:3px solid var(--verde-l);">⚙️ <strong style="color:#fff;">Producción → YPFB</strong> recibe el 100% de la producción</div>
+        <div style="text-align:center;color:rgba(255,255,255,.3);font-size:18px;">↓</div>
+        <div style="background:rgba(26,107,60,.2);padding:12px 16px;font-size:13px;color:rgba(255,255,255,.85);border-left:3px solid var(--verde-l);">🚂 <strong style="color:#fff;">Transporte</strong> → YPFB Transporte (subsidiaria)</div>
+        <div style="text-align:center;color:rgba(255,255,255,.3);font-size:18px;">↓</div>
+        <div style="background:rgba(26,107,60,.2);padding:12px 16px;font-size:13px;color:rgba(255,255,255,.85);border-left:3px solid var(--verde-l);">💰 <strong style="color:#fff;">Venta</strong> → YPFB (monopolio, precios administrados)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     06 EJE 3 — ROL YPFB
+══════════════════════════════════════ -->
+<section class="sec L">
+  <div class="lbl">06 · Eje 3 — Rol y Evolución de YPFB</div>
+  <h2>Las cuatro "vidas" de YPFB:<br>de productora a importadora</h2>
+
+  <p>YPFB es la empresa estatal de petróleo y gas. Fue creada en 1936. Lo que pocos saben es que ha tenido <strong>cuatro roles completamente distintos</strong> en tres décadas — y que hoy, lejos de ser la empresa productora de clase mundial que la Constitución exige, es principalmente una <strong>administradora de subsidios e importadora de combustibles.</strong></p>
+
+  <div class="yt">
+    <table>
+      <thead>
+        <tr>
+          <th>Período</th>
+          <th>Rol de YPFB</th>
+          <th>Funciones principales</th>
+          <th>Limitaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:#fff;font-weight:700;">1996–2005<br><small style="color:rgba(255,255,255,.4);">Ley 1689</small></td>
+          <td><span class="b bg">Capitalizada sin operación</span></td>
+          <td>Retiene participación accionaria en empresas capitalizadas. Sin operación directa.</td>
+          <td>No produce; gestión controlada por socios privados (Amoco, Repsol, Total, Shell).</td>
+        </tr>
+        <tr>
+          <td style="color:#fff;font-weight:700;">2005–2006<br><small style="color:rgba(255,255,255,.4);">Ley 3058</small></td>
+          <td><span class="b ba">Agregador único</span></td>
+          <td>Suscripción de contratos, comercialización de toda la producción.</td>
+          <td>Reconstrucción institucional desde cero; escasez de capacidad técnico-operativa.</td>
+        </tr>
+        <tr>
+          <td style="color:#fff;font-weight:700;">2006–2015<br><small style="color:rgba(255,255,255,.4);">Post-Nac.</small></td>
+          <td><span class="b bv">Empresa productora</span></td>
+          <td>Operación de campos propios, refinación, exportación a Brasil y Argentina.</td>
+          <td>Dependencia tecnológica de operadoras; inversión insuficiente en exploración.</td>
+        </tr>
+        <tr>
+          <td style="color:#fff;font-weight:700;">2013–hoy<br><small style="color:rgba(255,255,255,.4);">Ley 466</small></td>
+          <td><span class="b bg">Empresa Estratégica del Estado</span></td>
+          <td>Directorio propio, régimen patrimonial especial, funciones corporativas.</td>
+          <td>Tuición ministerial; cuestionada independencia en decisiones comerciales.</td>
+        </tr>
+        <tr>
+          <td style="color:#fff;font-weight:700;">2015–2026<br><small style="color:rgba(255,255,255,.4);">Crisis</small></td>
+          <td><span class="b br">Importadora / admin. subsidios</span></td>
+          <td>Importación masiva de carburantes; financiamiento del subsidio doméstico. Caso "gasolina basura" (2025–2026).</td>
+          <td>Pérdida de cualidad productiva; erosión de reservas internacionales. Investigación senatorial en curso.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hb" style="margin-top:20px;">
+    <strong>El problema de la "gasolina basura" (2025–2026)</strong>
+    La UMSA (Universidad Mayor de San Andrés) y la Fundación Jubileo denunciaron irregularidades en la calidad del combustible importado por YPFB. La Cámara de Senadores conformó una comisión especial para investigar las compras de crudo. Este escándalo no es solo un problema operativo: compromete la credibilidad del marco regulatorio ante inversores internacionales que evalúan entrar al país.
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     07 EJE 4 — INVERSIÓN Y CONTRATOS
+══════════════════════════════════════ -->
+<section class="sec D">
+  <div class="lbl">07 · Eje 4 — Inversión y Contratos</div>
+  <h2>¿Por qué no entra capital<br>privado a explorar?</h2>
+
+  <p>El modelo contractual boliviano evolucionó de manera <strong>inversa</strong> a la tendencia regional: mientras Argentina, Brasil y Colombia flexibilizaron sus marcos para atraer capital, Bolivia cerró la posibilidad de contratos de concesión o producción compartida clásicos.</p>
+
+  <div class="cp">
+    <div class="cb v">
+      <div class="ct">⚠ Contratos de operación (modelo vigente)</div>
+      <ul>
+        <li>La empresa privada pone el capital y corre el riesgo de exploración.</li>
+        <li>Si encuentra gas: recibe un <em>pago por servicio</em> — sus costos más una utilidad neta acordada.</li>
+        <li>YPFB se queda con el 100% del gas producido.</li>
+        <li>La empresa nunca es dueña del gas: es una prestadora de servicios.</li>
+        <li>Sin dominio sobre la producción, la inversión en exploración de alto riesgo no cierra económicamente.</li>
+        <li>Bolivia salió del CIADI en 2007: disputas no van a arbitraje internacional.</li>
+      </ul>
+    </div>
+    <div class="cb n">
+      <div class="ct">✅ PL 001 — Lo que cambia y lo que no</div>
+      <ul>
+        <li>El tipo de contrato <strong>no cambia</strong>: sigue siendo contrato de operación.</li>
+        <li>Se agrega el FPIEEH: incentivo de USD 2 por mcf producido por encima de la base contractual.</li>
+        <li>Se agrega compensación para pozos exploratorios improductivos (pozos secos).</li>
+        <li>Sin cambios en el esquema de arbitraje internacional.</li>
+        <li>Analistas del sector coinciden: es una mejora marginal, no un cambio de paradigma contractual.</li>
+        <li>Para campos de frontera y alto riesgo exploratorio, sigue sin ser suficiente para justificar la inversión.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Gráfico inversión exploratoria -->
+  <div class="cc" style="margin-top:24px;">
+    <div class="cctag">Inversión en el sector</div>
+    <h4>Inversión estimada en exploración y explotación — Bolivia (USD millones)</h4>
+    <div class="nota">Estimaciones basadas en YPFB Memorias Anuales / ANH. La caída post-2015 es estructural, no coyuntural.</div>
+    <div class="ley">
+      <span class="li2"><span class="lsq" style="background:#F5C842;"></span>Explotación (campos conocidos)</span>
+      <span class="li2"><span class="lsq" style="background:#E05A4E;"></span>Exploración (buscar nuevos campos)</span>
+    </div>
+    <div class="cw" style="height:220px;"><canvas id="cInv" role="img" aria-label="Inversión en hidrocarburos Bolivia: pico 2012-2014, caída sostenida desde 2015, explotación supera exploración"></canvas></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     08 GRÁFICOS ADICIONALES — COMPARATIVO Y PROYECCIÓN
+══════════════════════════════════════ -->
+<section class="sec L">
+  <div class="lbl">08 · Comparaciones y Proyecciones</div>
+  <h2>Bolivia vs. la región<br>y qué puede pasar</h2>
+
+  <h3>¿Cómo compara el government take de Bolivia con sus vecinos?</h3>
+  <p>El <span class="tip" data-tip="Government Take = porcentaje total que captura el Estado de los ingresos del sector (impuestos + regalías + participación YPFB). A mayor %, menos atractivo para inversores privados.">government take</span> no es el único factor, pero sí el más visible para cualquier empresa que evalúa dónde explorar. Con datos de Medinaceli (2006) actualizado por Fundación Jubileo (2024):</p>
+
+  <div class="cc W" style="margin-top:16px;">
+    <div class="cctag">Comparativo regional</div>
+    <h4>Government take sobre ingresos brutos — América del Sur (%)</h4>
+    <div class="nota">Rangos estimados. Bolivia vigente: 51–67%; con PL 001: ~50%. Fuente: Medinaceli (2006), Fundación Jubileo (2024), IADB.</div>
+    <div class="ley">
+      <span class="li2"><span class="lsq" style="background:#B03020;"></span>Bolivia (vigente)</span>
+      <span class="li2"><span class="lsq" style="background:#E67E22;"></span>Bolivia (PL 001)</span>
+      <span class="li2"><span class="lsq" style="background:#3498DB;"></span>Países vecinos</span>
+    </div>
+    <div class="cw" style="height:260px;"><canvas id="cReg" role="img" aria-label="Comparación government take: Bolivia vigente 59%, Bolivia PL001 50%, Colombia 40%, Brasil 47%, Argentina RIGI 40%, Perú 37%"></canvas></div>
+  </div>
+
+  <!-- Tarjetas regionales del PDF -->
+  <h3 style="margin-top:36px;">¿Qué están haciendo los vecinos?</h3>
+  <p>Mientras Bolivia debate reformas marginales, sus competidores regionales reformaron profundamente sus marcos en 2024:</p>
+
+  <div class="regcard" style="margin-top:18px;">
+    <div class="regh"><div class="regtit">🇦🇷 Argentina — RIGI (Régimen de Incentivo para Grandes Inversiones, 2024)</div><div class="regbdg">Government Take: ~35–45%</div></div>
+    <div class="regbod">La "Ley de Bases" de 2024 ofrece <strong>estabilidad tributaria, aduanera y cambiaria por 30 años</strong> para inversiones superiores a USD 200 millones. El inversor retiene el dominio sobre los hidrocarburos extraídos con precios libres de mercado. Chevron evalúa inversiones de USD 10.000 millones en Vaca Muerta bajo este marco. <strong>Argentina se proyecta como exportador de GNL de clase mundial hacia 2030</strong>, con planes de reversión del gasoducto boliviano para exportar gas al Brasil — el mismo mercado que hoy compra a Bolivia.</div>
+  </div>
+
+  <div class="regcard">
+    <div class="regh"><div class="regtit">🇧🇷 Brasil — Petrobras + Ley del Combustible del Futuro (2024)</div><div class="regbdg">Government Take: ~40–55%</div></div>
+    <div class="regbod">Brasil combina el Régimen de Concesión (áreas tradicionales) y el de Producción Compartida (Pre-sal), con Petrobras operando junto a Shell, Total y otros bajo reglas de mercado. La Ley 14.993/2024 integra metas de biometano y captura de carbono. <strong>Brasil ya integra la descarbonización en su estrategia energética mientras Bolivia lucha por mantener su producción básica.</strong></div>
+  </div>
+
+  <div class="regcard">
+    <div class="regh"><div class="regtit">🇨🇴 Colombia — ANH y Transición Justa</div><div class="regbdg">Government Take: ~30–50% (escala móvil)</div></div>
+    <div class="regbod">Colombia tiene regalías variables del 8 al 25% según el volumen de producción diario, con deducciones que incentivan la inversión técnica. La <strong>separación entre la ANH (regulador) y el Ministerio de Minas (política) —ausente en Bolivia— es considerada factor clave de seguridad jurídica</strong> por analistas internacionales. Los contratos vigentes están garantizados aunque el gobierno Petro promueva la "Transición Energética Justa".</div>
+  </div>
+
+  <!-- Distribución de la renta -->
+  <h3 style="margin-top:36px;">¿Quién se queda con qué? De cada $100 de gas producido</h3>
+  <div class="g2" style="margin-top:16px;">
+    <div class="cc W">
+      <div class="cctag">Ley vigente (2006–hoy)</div>
+      <h4>De cada $100: el Estado retiene ~$60</h4>
+      <div class="ley">
+        <span class="li2"><span class="lsq" style="background:#B03020;"></span>Regalías (18%)</span>
+        <span class="li2"><span class="lsq" style="background:#E74C3C;"></span>IDH (32%)</span>
+        <span class="li2"><span class="lsq" style="background:#E67E22;"></span>Part. YPFB (10%)</span>
+        <span class="li2"><span class="lsq" style="background:#3498DB;"></span>Empresa privada (40%)</span>
+      </div>
+      <div class="cw" style="height:210px;"><canvas id="cTV" role="img" aria-label="Distribución ley vigente: Estado 60%, empresa privada 40%"></canvas></div>
+    </div>
+    <div class="cc W">
+      <div class="cctag">PL 001 con incentivo USD 2/mcf</div>
+      <h4>De cada $100: el Estado retendría ~$50</h4>
+      <div class="ley">
+        <span class="li2"><span class="lsq" style="background:#1A6B3C;"></span>Estado total (~50%)</span>
+        <span class="li2"><span class="lsq" style="background:#27AE60;"></span>Empresa + incentivo (~50%)</span>
+      </div>
+      <div class="cw" style="height:210px;"><canvas id="cTN" role="img" aria-label="Distribución nueva ley: Estado 50%, empresa privada 50%"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Proyección escenarios -->
+  <h3 style="margin-top:36px;">El reloj corre: proyección 2027–2032</h3>
+  <p>Proyección orientativa basada en la tasa actual de declinación (~10% anual). La línea roja punteada marca el umbral crítico: el nivel mínimo de consumo interno (~14 MMmcd). Si la producción cae por debajo, <strong>Bolivia deberá importar gas para abastecer su propio mercado</strong> — un giro histórico para el "corazón energético" del Cono Sur.</p>
+  <div class="cc W" style="margin-top:14px;">
+    <div class="cctag">Proyección de producción — Dos escenarios</div>
+    <h4>¿Cuánto gas producirá Bolivia? Escenarios 2027–2032 (MMmcd)</h4>
+    <div class="ley">
+      <span class="li2"><span class="lsq" style="background:#B03020;"></span>Sin reforma efectiva (declive ~10% anual)</span>
+      <span class="li2"><span class="lsq" style="background:#27AE60;"></span>Con reforma + inversión reactivada</span>
+      <span class="li2"><span class="lsq" style="background:rgba(176,48,32,.3);border:1px dashed #B03020;"></span>Umbral crítico: consumo interno mínimo (~14 MMmcd)</span>
+    </div>
+    <div class="cw" style="height:280px;"><canvas id="cProy" role="img" aria-label="Proyección 2027-2032: sin reforma cae de 27 MMmcd a 14 MMmcd en 2032; con reforma sube de 36 a 46 MMmcd"></canvas></div>
+    <div style="margin-top:12px;padding:10px 14px;background:var(--rojo-bg);border-left:3px solid var(--rojo);font-size:12px;color:var(--C3);">
+      ⚠ <strong style="color:var(--rojo);">Nota metodológica:</strong> Proyección elaborada por Pablo Mendieta Salazar con base en datos de YPFB, ANH y Fundación Jubileo (2024). Los valores son estimaciones orientativas, no pronósticos oficiales. El escenario "sin reforma" asume continuidad del declive histórico observado 2014–2024.
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     09 TABLA MAESTRA
+══════════════════════════════════════ -->
+<section class="sec W">
+  <div class="lbl">09 · Tabla Maestra Comparativa</div>
+  <h2>Todo de un vistazo:<br>6 leyes, 10 variables</h2>
+  <p>Cada fila es una pregunta clave que se hace cualquier inversor o analista del sector. Datos basados en Ley 3058 Arts. 52–57, DS 28701, CPE Arts. 348–366, PL 001/2024-2025.</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:155px;">Variable / Pregunta</th>
+          <th>Ley 1689<br><small style="font-weight:300;font-size:10px;">(1996)</small></th>
+          <th class="th-v">Ley 3058 + DS 28701<br><small style="font-weight:300;font-size:10px;">(Marco vigente)</small></th>
+          <th>CPE 2009<br><small style="font-weight:300;font-size:10px;">(Constitución)</small></th>
+          <th>Ley 466<br><small style="font-weight:300;font-size:10px;">(2013)</small></th>
+          <th class="th-n">PL 001/2024-2025<br><small style="font-weight:300;font-size:10px;">(Propuesta)</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tej">¿De quién es el gas?</td>
+          <td>Estado (yacimiento); empresa (producción)</td>
+          <td>Estado (desde boca de pozo)</td>
+          <td>Pueblo boliviano — inalienable</td>
+          <td>Ratifica CPE</td>
+          <td>Ratifica CPE — sin cambio</td>
+        </tr>
+        <tr>
+          <td class="tej">Regalías totales</td>
+          <td><span class="b bv">18%</span> campos nuevos</td>
+          <td><span class="b br">18%</span> (11+1+6)</td>
+          <td>Ratifica</td>
+          <td>Ratifica</td>
+          <td><span class="b br">18%</span> sin cambio</td>
+        </tr>
+        <tr>
+          <td class="tej">IDH</td>
+          <td>No existía</td>
+          <td><span class="b br">32%</span> sobre valor bruto ("top-line")</td>
+          <td>Constitucionalizado</td>
+          <td>Ratifica</td>
+          <td><span class="b br">32%</span> sin cambio + incentivo USD 2/mcf incremental</td>
+        </tr>
+        <tr>
+          <td class="tej">Carga fiscal mínima</td>
+          <td><span class="b bv">~18%</span></td>
+          <td><span class="b br">~50–67%</span> sobre valor bruto</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="b ba">~50%</span> (con incentivo en producción incremental)</td>
+        </tr>
+        <tr>
+          <td class="tej">Government take sobre utilidad neta</td>
+          <td><span class="b bv">~25–35%</span></td>
+          <td><span class="b br">Hasta 87%</span> en campos grandes</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="b ba">Mejora marginal</span> — no resuelve el IDH top-line</td>
+        </tr>
+        <tr>
+          <td class="tej">Tipo de contrato</td>
+          <td>Riesgo compartido; empresa dueña del gas</td>
+          <td>Solo operación — empresa es prestadora de servicio</td>
+          <td>YPFB única facultada para suscribir (Art. 362)</td>
+          <td>—</td>
+          <td>Operación + incentivo FPIEEH</td>
+        </tr>
+        <tr>
+          <td class="tej">Rol de YPFB</td>
+          <td>Capitalizada (sin operación)</td>
+          <td>Propietario y agregador único de toda la producción</td>
+          <td>Empresa estratégica del Estado</td>
+          <td>Empresa pública con directorio propio</td>
+          <td>Sin cambio estructural</td>
+        </tr>
+        <tr>
+          <td class="tej">Seguridad jurídica para inversores</td>
+          <td><span class="b ba">Media</span></td>
+          <td><span class="b br">Baja</span> — renegociación unilateral 2006</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="b ba">Mejora parcial</span> con compensación pozos secos</td>
+        </tr>
+        <tr>
+          <td class="tej">Arbitraje internacional</td>
+          <td>CIADI admitido</td>
+          <td>Bolivia salió del CIADI (2007). CPE Art. 366 veda arbitraje internacional</td>
+          <td>Art. 366: prohíbe arbitraje en CIADI</td>
+          <td>—</td>
+          <td>Sin cambios en arbitraje</td>
+        </tr>
+        <tr>
+          <td class="tej">Resultado en inversión</td>
+          <td><span class="b bv">Alta</span> — boom exploratorio 1996–2005</td>
+          <td><span class="b br">Muy baja</span> — colapso post-2015 (&lt;USD 500M/año)</td>
+          <td>—</td>
+          <td>—</td>
+          <td>Incierto — mejora marginal sin reforma estructural</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     10 HALLAZGOS CRÍTICOS
+══════════════════════════════════════ -->
+<section class="sec D">
+  <div class="lbl">10 · Análisis Crítico</div>
+  <h2>Cinco tensiones que definen<br>el futuro del sector</h2>
+
+  <div class="hall">
+    <div class="hall-item">
+      <div class="hnum">H1</div>
+      <div>
+        <div class="htit">El IDH: éxito redistributivo y fracaso exploratorio al mismo tiempo</div>
+        <div class="hbod">El IDH financió la Renta Dignidad, municipios y universidades — fue el instrumento de redistribución más exitoso de la historia boliviana. Pero al aplicarse sobre ingresos brutos (no sobre ganancias), desincentivó radicalmente la exploración en campos de alta complejidad o costo elevado. Bolivia capturó los máximos durante el superciclo, pero no repuso reservas. El IDH cumplió su objetivo social y destruyó su viabilidad económica de largo plazo.</div>
+      </div>
+    </div>
+
+    <div class="hall-item">
+      <div class="hnum">H2</div>
+      <div>
+        <div class="htit">La trampa del monopolio: YPFB regula, produce y compite a la vez</div>
+        <div class="hbod">La Ley 3058 convirtió a YPFB en propietario, comercializador, transportador y regulado — todo al mismo tiempo, sin separación de funciones que garantice eficiencia. La ANH (Agencia Nacional de Hidrocarburos) no puede fiscalizar a YPFB con independencia porque depende del mismo Ministerio. El escándalo de la "gasolina basura" (2025–2026) y la investigación senatorial sobre irregularidades en compra de crudo evidencian que este diseño institucional tiene un problema estructural de incentivos.</div>
+      </div>
+    </div>
+
+    <div class="hall-item">
+      <div class="hnum">H3</div>
+      <div>
+        <div class="htit">El vacío normativo del "tránsito internacional": la oportunidad no legislada</div>
+        <div class="hbod">La Ley 3058 fue diseñada para Bolivia como exportador neto de gas. No previó el escenario inverso: Bolivia como corredor de tránsito de gas argentino hacia Brasil. La reversión del gasoducto boliviano —hoy en debate geopolítico— requiere una norma urgente para definir tarifas de transporte de terceros, lo que permitiría a YPFB generar ingresos por "peaje" y compensar la caída de renta propia. Esta es una oportunidad legislativa que nadie ha aprovechado.</div>
+      </div>
+    </div>
+
+    <div class="hall-item">
+      <div class="hnum">H4</div>
+      <div>
+        <div class="htit">El PL 001 es una medida de mitigación, no una reforma estructural</div>
+        <div class="hbod">El incentivo de USD 2/mcf a producción incremental y la compensación por pozos secos son pasos en la dirección correcta, pero insuficientes. No resuelven el problema de fondo: la rigidez del IDH al 32% para todos los tipos de campo. Analistas técnicos coinciden en que se necesita una escala impositiva progresiva que considere profundidad, tipo de hidrocarburo y ubicación geográfica. Sin esta diferenciación, el PL 001 solo mejora marginalmente la rentabilidad de campos que ya producen, sin atraer capital a las áreas de frontera donde está el futuro.</div>
+      </div>
+    </div>
+
+    <div class="hall-item">
+      <div class="hnum">H5</div>
+      <div>
+        <div class="htit">La subvención energética: una bomba fiscal de tiempo</div>
+        <div class="hbod">Los precios domésticos del combustible están congelados muy por debajo del precio internacional. Eso, combinado con la importación masiva (USD 3.000M/año), crea una espiral: menor producción → más importación → mayor gasto fiscal → menores reservas internacionales → presión sobre el tipo de cambio. El contrabando hacia países vecinos (facilitado por la brecha de precios) multiplica el problema. La Ley 3058 no diseñó mecanismos de ajuste de precios domésticos, convirtiendo la subvención en una obligación política casi imposible de desmantelar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     11 CONCLUSIONES
+══════════════════════════════════════ -->
+<section class="sec L">
+  <div class="lbl">11 · Conclusiones</div>
+  <h2>Cinco conclusiones<br>para el inversor y el analista</h2>
+
+  <div class="cg">
+    <div class="ccard">
+      <div class="cnum">1</div>
+      <div>
+        <div class="ctit">El ciclo regulatorio completó su fase de captura de renta — y fracasó en la reposición</div>
+        <div class="cbod">La Ley 3058 y el DS 28701 fueron eficaces para maximizar ingresos durante el superciclo 2006–2014. Su rigidez fiscal top-line (IDH al 32% sobre producción bruta) no dejó incentivos para la exploración. El resultado es una industria extractiva sin frontera exploratoria activa.</div>
+      </div>
+    </div>
+
+    <div class="ccard">
+      <div class="cnum">2</div>
+      <div>
+        <div class="ctit">La Constitución de 2009 es el principal obstáculo para una reforma de fondo</div>
+        <div class="cbod">Al elevar la propiedad estatal y el monopolio de YPFB a rango constitucional (Arts. 348–366), Bolivia requeriría una asamblea constituyente para reformar el modelo de forma sustantiva. Ningún gobierno ha estado dispuesto a asumir ese costo político. Por eso las reformas recientes (PL 001, Ley 767) son parches sobre un edificio jurídico inamovible.</div>
+      </div>
+    </div>
+
+    <div class="ccard">
+      <div class="cnum">3</div>
+      <div>
+        <div class="ctit">El government take boliviano es el más alto de la región — en todos los escenarios</div>
+        <div class="cbod">Con un mínimo del 50% sobre ingresos brutos y hasta el 87% sobre utilidad neta en campos grandes, Bolivia no puede competir con el RIGI argentino (30 años de estabilidad fiscal), la escala móvil colombiana (8–25%) ni la integración ESG de Brasil. La brecha no es solo de números: es una diferencia de filosofía regulatoria.</div>
+      </div>
+    </div>
+
+    <div class="ccard">
+      <div class="cnum">4</div>
+      <div>
+        <div class="ctit">La institucionalidad del sector está severamente debilitada</div>
+        <div class="cbod">La ANH no ejerce fiscalización independiente sobre YPFB. El escándalo de la "gasolina basura" y la investigación senatorial sobre irregularidades en compra de crudo señalan no solo problemas operativos, sino una captura institucional que compromete la credibilidad del marco ante inversores internacionales.</div>
+      </div>
+    </div>
+
+    <div class="ccard full" style="grid-column:1/-1;">
+      <div class="cnum">5</div>
+      <div>
+        <div class="ctit">La ventana de oportunidad se cierra aceleradamente</div>
+        <div class="cbod">Argentina consolida Vaca Muerta como proveedor regional; Brasil integra la descarbonización en su matriz productiva. Bolivia tiene <strong>tres a cinco años</strong> para reformar su marco y atraer inversión exploratoria antes de que la infraestructura regional —incluyendo la reversión de sus propios gasoductos— haga irrelevante su rol de proveedor de gas en el Cono Sur. No es un ejercicio académico: es una cuenta regresiva.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     12 RECOMENDACIONES
+══════════════════════════════════════ -->
+<section class="sec D">
+  <div class="lbl">12 · Recomendaciones de Política Pública</div>
+  <h2>Tres prioridades concretas<br>que no requieren reforma constitucional</h2>
+
+  <div class="ri">
+    <div class="ric">🎯</div>
+    <div>
+      <div class="rtit">REC. 1 — Desagregar el IDH por tipo de campo</div>
+      <div class="rbod">Establecer, vía ley ordinaria, una escala de IDH diferenciada: el 32% solo para campos en producción con reservas probadas mayores a 1 TCF, y tasas progresivamente menores para campos marginales (menos de 100 BCF), pozos de frontera y yacimientos no convencionales. Esto no requiere reforma constitucional y puede diseñarse dentro del marco de la Ley 3058 y la Ley 767. Mejora la viabilidad de proyectos de alto riesgo sin sacrificar renta en los campos maduros que ya producen.</div>
+    </div>
+  </div>
+
+  <div class="ri">
+    <div class="ric">⚖️</div>
+    <div>
+      <div class="rtit">REC. 2 — Restablecer la autonomía institucional de la ANH</div>
+      <div class="rbod">Reformar el Decreto Reglamentario de la ANH para separar la regulación técnica de la tutela ministerial, siguiendo el modelo colombiano (ANH independiente del Ministerio de Minas). La ANH debe tener presupuesto propio, directores con mandatos fijos y competencia para fiscalizar a YPFB sin interferencia del Ministerio de Hidrocarburos. Esta es una condición necesaria para restaurar la credibilidad del marco ante inversores y organismos multilaterales. Sin esta reforma, ningún incentivo fiscal será creíble.</div>
+    </div>
+  </div>
+
+  <div class="ri">
+    <div class="ric">🌐</div>
+    <div>
+      <div class="rtit">REC. 3 — Legislar sobre tránsito y midstream internacional</div>
+      <div class="rbod">Aprobar una norma específica —complementaria a la Ley 3058— que regule el tránsito de hidrocarburos de terceros países por la infraestructura boliviana, con tarifas competitivas de transporte, garantías de acceso y un marco claro de disputas. Esto convertiría a Bolivia en un hub energético regional, generando ingresos por "peaje" que compensarían parcialmente la caída de renta propia, y aprovecharía estratégicamente la posición geográfica del país sin modificar la Constitución. Es la oportunidad más concreta y menos explorada de la coyuntura actual.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     13 GLOSARIO
+══════════════════════════════════════ -->
+<section class="sec L">
+  <div class="lbl">13 · Glosario</div>
+  <h2>Todos los términos<br>explicados claramente</h2>
+
+  <div class="gg">
+    <div class="gi"><div class="gt">MMmcd</div><div class="gd">Millones de Metros Cúbicos por Día. Unidad para medir cuánto gas produce o exporta un país. 1 MMmcd abastece aprox. 100.000 hogares por año.</div></div>
+    <div class="gi"><div class="gt">TCF</div><div class="gd">Trillones de Pies Cúbicos. Unidad para medir reservas totales de gas en el subsuelo. Mientras más TCF, más gas tiene el país para explotar y exportar.</div></div>
+    <div class="gi"><div class="gt">IDH — Impuesto Directo a los Hidrocarburos</div><div class="gd">Impuesto del 32% creado en 2005, aplicado sobre el valor bruto del gas en boca de pozo. Sus ingresos se distribuyen entre gobernaciones, municipios y universidades. Es "top-line": se cobra sobre ingresos, no sobre ganancias, lo que lo hace muy gravoso.</div></div>
+    <div class="gi"><div class="gt">Regalías</div><div class="gd">Pago del 18% que hace la empresa al Estado como "dueño" del subsuelo. 11% va al departamento donde está el campo, 1% al nivel nacional y 6% al Tesoro.</div></div>
+    <div class="gi"><div class="gt">Government Take</div><div class="gd">El porcentaje total que captura el Estado de los ingresos del sector (suma de impuestos + regalías + participación YPFB). En Bolivia puede llegar al 87% sobre la utilidad neta en campos grandes, entre los más altos del mundo.</div></div>
+    <div class="gi"><div class="gt">YPFB</div><div class="gd">Yacimientos Petrolíferos Fiscales Bolivianos. La empresa estatal de petróleo y gas, fundada en 1936. Hoy controla toda la cadena: exploración, producción, transporte y venta. Es el único actor autorizado por la CPE para suscribir contratos.</div></div>
+    <div class="gi"><div class="gt">ANH — Agencia Nacional de Hidrocarburos</div><div class="gd">El organismo regulador del sector. Debería fiscalizar a YPFB de forma independiente, pero en la práctica depende del mismo Ministerio que tutela a YPFB, lo que genera un conflicto de interés estructural.</div></div>
+    <div class="gi"><div class="gt">Contrato de Operación</div><div class="gd">El único tipo de contrato permitido hoy en Bolivia. La empresa privada trabaja, corre el riesgo y paga los costos — pero el gas siempre es de YPFB. La empresa solo cobra por sus servicios. Diferente de un contrato de concesión o producción compartida, donde la empresa sería co-propietaria del gas extraído.</div></div>
+    <div class="gi"><div class="gt">FPIEEH — Fondo de Promoción de Inversión en Exploración y Explotación de Hidrocarburos</div><div class="gd">Mecanismo propuesto en el PL 001 que pagaría USD 2 por cada metro cúbico adicional producido por encima del nivel base del contrato, más una compensación para pozos que no encuentran gas (pozos secos).</div></div>
+    <div class="gi"><div class="gt">CIADI</div><div class="gd">Centro Internacional de Arreglo de Diferencias relativas a Inversiones (Banco Mundial). Tribunal donde empresas pueden demandar a países por cambios de reglas que perjudican sus inversiones. Bolivia se retiró en 2007. La CPE Art. 366 veda el arbitraje internacional, lo que es una barrera importante para inversores extranjeros.</div></div>
+    <div class="gi"><div class="gt">RIGI (Argentina)</div><div class="gd">Régimen de Incentivo para Grandes Inversiones creado por la "Ley de Bases" de 2024. Ofrece estabilidad fiscal por 30 años para proyectos de +USD 200M, con precios libres y dominio del inversor sobre el gas extraído. Es el modelo de referencia que atrae capital que antes podría ir a Bolivia.</div></div>
+    <div class="gi"><div class="gt">Upstream / Exploración y Producción</div><div class="gd">La etapa inicial de la cadena del gas: buscar (exploración) y extraer (producción). Es la más costosa y riesgosa — pero también la única que genera nuevas reservas. El colapso de la inversión "upstream" en Bolivia explica el agotamiento actual.</div></div>
+    <div class="gi"><div class="gt">Midstream</div><div class="gd">El transporte y procesamiento del gas: gasoductos, plantas de separación, compresoras. Es la infraestructura que conecta los campos con los consumidores y los mercados de exportación.</div></div>
+    <div class="gi"><div class="gt">Hub energético regional</div><div class="gd">Un país o punto geográfico por donde circula el gas de varios países hacia diferentes destinos, cobrando "peajes" por el transporte. Bolivia, por su posición central en el Cono Sur, tiene potencial para ser este hub — pero le falta la normativa para habilitarlo.</div></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     14 FUENTES
+══════════════════════════════════════ -->
+<section class="sec D">
+  <div class="lbl">14 · Referencias</div>
+  <h2>Fuentes y base documental</h2>
+  <p style="color:rgba(255,255,255,.55);font-size:13px;margin-bottom:6px;">Investigación original de <strong style="color:var(--oro-l);">Pablo Mendieta Salazar</strong> — MBA · Ingeniero Financiero · Ejecutivo C-Level. Mayo 2026.</p>
+  <div class="fg">
+    <div class="fi">[1] CEDLA. (2019). Ley de Hidrocarburos 3058. Centro de Estudios para el Desarrollo Laboral y Agrario. biblioteca.clacso.edu.ar</div>
+    <div class="fi">[2] IADB Publications. Ingresos fiscales por explotación de hidrocarburos en Bolivia. publications.iadb.org</div>
+    <div class="fi">[3] SEA. (2005). Ley N° 3058 de Hidrocarburos. sea.gob.bo</div>
+    <div class="fi">[4] FAO FAOLEX. (2005). Ley N° 3058. faolex.fao.org</div>
+    <div class="fi">[5] Fundación Jubileo. (2024). Análisis de la política hidrocarburífera boliviana. jubileobolivia.com</div>
+    <div class="fi">[6] Medinaceli, M. (2006). Government Take in oil and gas rents: Before and after the nationalization in Bolivia. mmedinaceli.com</div>
+    <div class="fi">[7] EnergyPress Bolivia. (2026). Nueva ley de hidrocarburos abre debate. energypress.com.bo</div>
+    <div class="fi">[8] Cámara de Diputados Bolivia. (2024). PL N° 001/2024-2025 — Reactivación de Exploración y Explotación. diputados.gob.bo</div>
+    <div class="fi">[9] Ministerio de Hidrocarburos y Energías. (2026). Documento RCF 2025. mhe.gob.bo</div>
+    <div class="fi">[10] Bolivia Verifica. (2026). YPFB y calidad de gasolina. boliviaverifica.bo</div>
+    <div class="fi">[11] ABI. (2026). Senado: comisión especial sobre gasolina. abi.bo</div>
+    <div class="fi">[12] ANH Colombia. (2024). Informe de Gestión 2024. minenergia.gov.co</div>
+    <div class="fi">[13] Agência Brasil. (2024). Ley del Combustible del Futuro. agenciabrasil.ebc.com.br</div>
+    <div class="fi">[14] E-Aduana Argentina. (2024). RIGI: Chevron en Vaca Muerta. eaduana.com</div>
+    <div class="fi">[AC1] Andrade-Castelblanco & Puyana. (2019). Resource Nationalism and Oil Rents in Latin America. CEPAL Review 128.</div>
+    <div class="fi">[AC2] Haslam & Heidrich (Eds.). (2016). Political Economy of Natural Resources: From Neoliberalism to Resource Nationalism. Routledge.</div>
+  </div>
+  <p style="font-size:12px;color:rgba(255,255,255,.4);margin-top:18px;font-style:italic;">Nota sobre datos: Los datos de producción, reservas e inversión deben verificarse contra Memorias Anuales de YPFB Corporativa (ypfb.gob.bo), ANH Bolivia e UDAPE (udape.gob.bo). Los datos de government take están basados en Medinaceli (2006) actualizado con estimaciones de Fundación Jubileo (2024).</p>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer id="foot">
+  <div style="display:flex;align-items:center;gap:18px;">
+    <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--rojo) 0%,var(--oro-l) 100%);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:900;color:#fff;flex-shrink:0;">PM</div>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;">Pablo Mendieta Salazar</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.08em;margin-top:2px;">MBA · INGENIERO FINANCIERO · EJECUTIVO C-LEVEL · CREACIÓN DE VALOR</div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:10px;font-family:'IBM Plex Mono',monospace;background:rgba(245,200,66,.12);color:var(--oro-l);padding:2px 10px;border-radius:2px;">#HidrocarburosBo</span>
+        <span style="font-size:10px;font-family:'IBM Plex Mono',monospace;background:rgba(245,200,66,.12);color:var(--oro-l);padding:2px 10px;border-radius:2px;">#EnergíaBolivia</span>
+        <span style="font-size:10px;font-family:'IBM Plex Mono',monospace;background:rgba(245,200,66,.12);color:var(--oro-l);padding:2px 10px;border-radius:2px;">#CreacionDeValor</span>
+        <span style="font-size:10px;font-family:'IBM Plex Mono',monospace;background:rgba(245,200,66,.12);color:var(--oro-l);padding:2px 10px;border-radius:2px;">#InversionBolivia</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:right;">
+    <div style="font-size:12px;color:rgba(255,255,255,.38);margin-bottom:14px;line-height:1.6;">¿Qué opinás sobre el futuro<br>del sector energético boliviano?<br><strong style="color:rgba(255,255,255,.6);">Comentá · Compartí · Debatí 👇</strong></div>
+    <button class="fcta">📤 Publicar en LinkedIn</button>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════
+     CHART.JS SCRIPTS
+══════════════════════════════════════ -->
+<script>
+Chart.defaults.font.family="'Source Sans 3',sans-serif";
+Chart.defaults.font.size=11;
+
+const AMR='#F5C842', ROJO='#E05A4E', ROJO2='#B03020',
+      VERDE='#27AE60', AZUL='#3498DB', GRIS='#8888AA',
+      GD='rgba(255,255,255,.07)', GL='rgba(0,0,0,.07)';
+
+/* ── 1. Producción ── */
+new Chart('cProd',{type:'line',data:{
+  labels:['2000','2002','2004','2006','2008','2010','2012','2014','2016','2018','2020','2022','2024'],
+  datasets:[{label:'MMmcd',data:[24,27,33,40,42,44,52,65,58,54,44,40,38],
+    borderColor:AMR,backgroundColor:'rgba(245,200,66,.12)',fill:true,tension:.4,
+    pointRadius:2,borderWidth:2,pointBackgroundColor:AMR}]
+},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+' MMmcd'}}},
+  scales:{x:{grid:{color:GD},ticks:{color:'rgba(255,255,255,.5)'}},
+          y:{grid:{color:GD},ticks:{callback:v=>v+' MM',color:'rgba(255,255,255,.5)'},min:0,max:80}}}});
+
+/* ── 2. Exportaciones ── */
+new Chart('cExp',{type:'bar',data:{
+  labels:['2005','2008','2010','2012','2014','2016','2018','2020','2022','2024'],
+  datasets:[{label:'USD M',data:[760,1830,2420,3600,6000,3000,2690,1520,1800,900],
+    backgroundColor:['#4CD98A','#4CD98A','#4CD98A','#4CD98A','#4CD98A','#FF8C7A','#FF6B6B','#FF6B6B','#FF6B6B','#E53A2A'],
+    borderWidth:0}]
+},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'USD '+c.parsed.y.toLocaleString()+'M'}}},
+  scales:{x:{grid:{color:GD},ticks:{color:'rgba(255,255,255,.5)'}},
+          y:{grid:{color:GD},ticks:{callback:v=>'$'+v.toLocaleString(),color:'rgba(255,255,255,.5)'}}}}});
+
+/* ── 3. Reservas ── */
+new Chart('cRes',{type:'line',data:{
+  labels:['2004','2007','2010','2013','2016','2019','2021','2024'],
+  datasets:[{label:'TCF',data:[9,8.5,7,5.5,4.8,4.2,3.9,3.5],
+    borderColor:ROJO,backgroundColor:'rgba(176,48,32,.12)',fill:true,tension:.3,
+    pointRadius:4,borderWidth:2,pointBackgroundColor:ROJO}]
+},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toFixed(1)+' TCF'}}},
+  scales:{x:{grid:{color:GD},ticks:{color:'rgba(255,255,255,.5)'}},
+          y:{grid:{color:GD},ticks:{callback:v=>v+' TCF',color:'rgba(255,255,255,.5)'},min:0,max:12}}}});
+
+/* ── 4. Gobierno vs inversión ── */
+new Chart('cGovInv',{type:'line',data:{
+  labels:['2006','2008','2010','2012','2014','2016','2018','2020','2022','2024'],
+  datasets:[
+    {label:'Ingresos estatales',data:[40,55,65,75,100,80,70,55,60,50],
+      borderColor:AMR,backgroundColor:'transparent',tension:.4,pointRadius:2,borderWidth:2,fill:false},
+    {label:'Inversión exploratoria',data:[80,75,72,65,55,38,30,22,20,18],
+      borderColor:ROJO,backgroundColor:'transparent',tension:.4,pointRadius:2,borderWidth:2,fill:false,borderDash:[5,3]}
+  ]
+},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{labels:{color:'rgba(255,255,255,.55)',boxWidth:10,padding:12}}},
+  scales:{x:{grid:{color:GD},ticks:{color:'rgba(255,255,255,.5)'}},
+          y:{grid:{color:GD},ticks:{callback:v=>v+' (índice)',color:'rgba(255,255,255,.5)'},min:0,max:110}}}});
+
+/* ── 5. Carga fiscal por ley ── */
+new Chart('cFisc',{type:'bar',data:{
+  labels:['Ley 1689 (1996)','Ley 3058 (2005)','Post DS 28701 (2006+)','PL 001 (con incentivo)'],
+  datasets:[{label:'%',data:[18,50,67,50],
+    backgroundColor:[GRIS,ROJO,ROJO2,VERDE],borderColor:[GRIS,ROJO,ROJO2,VERDE],borderWidth:0}]
+},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+'%'}}},
+  scales:{x:{grid:{color:GL},ticks:{color:'#52525B'}},
+          y:{grid:{color:GL},ticks:{callback:v=>v+'%',color:'#52525B'},min:0,max:90}}}});
+
+/* ── 6. Inversión exploratoria ── */
+new Chart('cInv',{type:'bar',data:{
+  labels:['2005','2007','2009','2011','2013','2015','2017','2019','2021','2023'],
+  datasets:[
+    {label:'Explotación',data:[280,350,420,500,650,520,400,350,300,280],backgroundColor:'rgba(245,200,66,.7)',borderWidth:0},
+    {label:'Exploración',data:[200,250,300,280,200,120,80,60,50,40],backgroundColor:'rgba(224,90,78,.8)',borderWidth:0}
+  ]
+},options:{responsive:true,maintainAspectRatio:false,
+  scales:{x:{stacked:true,grid:{color:GD},ticks:{color:'rgba(255,255,255,.5)'}},
+          y:{stacked:true,grid:{color:GD},ticks:{callback:v=>'$'+v+'M',color:'rgba(255,255,255,.5)'}}},
+  plugins:{legend:{labels:{color:'rgba(255,255,255,.55)',boxWidth:10,padding:12}}}}});
+
+/* ── 7. Comparativo regional ── */
+new Chart('cReg',{type:'bar',data:{
+  labels:['Bolivia\n(vigente)','Bolivia\n(PL 001)','Brasil','Colombia','Argentina\nRIGI','Perú'],
+  datasets:[{label:'Government take sobre ingresos brutos (%)',
+    data:[59,50,47,40,40,37],
+    backgroundColor:[ROJO2,'#E67E22',AZUL,AZUL,AZUL,AZUL],borderWidth:0}]
+},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+'%'}}},
+  scales:{x:{grid:{color:GL},ticks:{callback:v=>v+'%',color:'#52525B'},min:0,max:80},
+          y:{grid:{color:GL},ticks:{color:'#52525B'}}}}});
+
+/* ── 8. Torta vigente ── */
+new Chart('cTV',{type:'doughnut',data:{
+  labels:['Regalías (18%)','IDH (32%)','Participación YPFB (10%)','Empresa privada (40%)'],
+  datasets:[{data:[18,32,10,40],backgroundColor:[ROJO2,'#E74C3C','#E67E22',AZUL],borderColor:['#fff'],borderWidth:2}]
+},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+c.parsed+'%'}}}}});
+
+/* ── 9. Torta nueva ── */
+new Chart('cTN',{type:'doughnut',data:{
+  labels:['Estado total (~50%)','Empresa + incentivo (~50%)'],
+  datasets:[{data:[50,50],backgroundColor:['#1A6B3C',AZUL],borderColor:['#fff'],borderWidth:2}]
+},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+c.parsed+'%'}}}}});
+
+/* ── 10. Proyección escenarios 2027–2032 ── */
+new Chart('cProy',{type:'line',data:{
+  labels:['2027','2028','2029','2030','2031','2032'],
+  datasets:[
+    {label:'Sin reforma (declive ~10%/año)',
+      data:[27,24,21,18,16,14],
+      borderColor:ROJO2,backgroundColor:'rgba(176,48,32,.10)',fill:true,tension:.4,
+      pointRadius:5,pointBackgroundColor:ROJO2,borderWidth:2.5,borderDash:[6,3]},
+    {label:'Con reforma + inversión reactivada',
+      data:[36,38,40,42,44,46],
+      borderColor:VERDE,backgroundColor:'rgba(39,174,96,.09)',fill:true,tension:.4,
+      pointRadius:5,pointBackgroundColor:VERDE,borderWidth:2.5},
+    {label:'Consumo interno mínimo (~14 MMmcd)',
+      data:[14,14,14,14,14,14],
+      borderColor:'rgba(224,90,78,.5)',backgroundColor:'transparent',fill:false,
+      tension:0,pointRadius:0,borderWidth:1.5,borderDash:[4,4]}
+  ]
+},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{
+    legend:{labels:{color:'#52525B',boxWidth:10,padding:14,font:{size:12}}},
+    tooltip:{callbacks:{
+      label:c=>' '+c.dataset.label+': '+c.parsed.y.toFixed(0)+' MMmcd'
+    }}
+  },
+  scales:{
+    x:{grid:{color:GL},ticks:{color:'#52525B',font:{size:12}},
+       title:{display:true,text:'Año de proyección',color:'#A1A1AA',font:{size:11}}},
+    y:{grid:{color:GL},ticks:{callback:v=>v+' MM',color:'#52525B'},min:0,max:55,
+       title:{display:true,text:'MMmcd',color:'#A1A1AA',font:{size:11}}}
+  }}});
+</script>
+</body>
+</html>
